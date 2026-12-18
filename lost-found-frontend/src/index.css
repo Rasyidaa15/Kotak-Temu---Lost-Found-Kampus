@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Color tokens as "R G B" channels so Tailwind's opacity modifiers (bg-amber/20) work.
+   Swapping the values inside .dark re-themes every component that uses these tokens
+   without needing a dark: variant on each utility class.
+   Palette: Sage & Pistachio — calm sage-tinted neutrals with a pistachio-green accent. */
+:root {
+  --c-paper: 243 246 239;
+  --c-paper-dim: 232 237 224;
+  --c-surface: 255 255 255;
+
+  --c-ink-50: 241 244 236;
+  --c-ink-100: 214 224 206;
+  --c-ink-400: 82 100 76;
+  --c-ink-600: 79 99 72;
+  --c-ink-700: 58 74 53;
+  --c-ink-900: 31 41 28;
+
+  --c-amber: 196 146 45;
+  --c-amber-600: 168 122 30;
+  --c-amber-700: 120 88 20;
+
+  --c-moss: 62 140 118;
+  --c-moss-100: 219 236 227;
+  --c-moss-600: 41 105 86;
+
+  --c-rust: 191 92 65;
+  --c-rust-100: 245 223 214;
+}
+
+.dark {
+  --c-paper: 18 22 16;
+  --c-paper-dim: 26 31 22;
+  --c-surface: 32 39 29;
+
+  --c-ink-50: 40 47 35;
+  --c-ink-100: 56 66 49;
+  --c-ink-400: 152 166 141;
+  --c-ink-600: 206 217 197;
+  --c-ink-700: 220 229 212;
+  --c-ink-900: 240 244 235;
+
+  --c-amber: 214 168 90;
+  --c-amber-600: 228 188 120;
+  --c-amber-700: 238 206 150;
+
+  --c-moss: 110 190 165;
+  --c-moss-100: 30 54 47;
+  --c-moss-600: 152 219 197;
+
+  --c-rust: 224 132 106;
+  --c-rust-100: 61 36 30;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink-700 font-body;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  .dark input,
+  .dark select,
+  .dark textarea {
+    color-scheme: dark;
+  }
+  body {
+    @apply antialiased transition-colors duration-200;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink-900;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-amber));
+    outline-offset: 2px;
+  }
+}
+
+/* Ticket-stub card: mimics a claim ticket you'd get at a lost & found counter.
+   Perforated tear-line between the main info and the status stub. */
+.ticket {
+  position: relative;
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-ink-100));
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ticket-tear {
+  position: relative;
+  border-top: 1.5px dashed rgb(var(--c-ink-100));
+}
+
+.ticket-tear::before,
+.ticket-tear::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: rgb(var(--c-paper));
+  border-radius: 50%;
+}
+.ticket-tear::before { left: -8px; }
+.ticket-tear::after { right: -8px; }
+
+.stamp {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+::selection {
+  background: rgb(var(--c-amber));
+  color: rgb(var(--c-ink-900));
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-ticket border border-ink-100 bg-surface px-3 py-2 text-sm text-ink-700 outline-none transition-colors placeholder:text-ink-400/70 focus:border-amber;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
